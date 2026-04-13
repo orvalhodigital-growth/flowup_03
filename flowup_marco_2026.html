@@ -1,0 +1,831 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>FlowUp — Fechamento Março 2026</title>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --bg:#0d0f12;--bg2:#161920;--bg3:#1e222b;--bg4:#252a35;
+    --border:rgba(255,255,255,0.07);--border2:rgba(255,255,255,0.12);
+    --text:#e8eaf0;--text2:#9aa3b5;--text3:#5c6478;
+    --accent:#4f7fff;
+    --green:#2dd98f;--green-bg:rgba(45,217,143,0.08);--green-border:rgba(45,217,143,0.25);
+    --red:#ff5252;--red-bg:rgba(255,82,82,0.08);--red-border:rgba(255,82,82,0.25);
+    --yellow:#ffb74d;--yellow-bg:rgba(255,183,77,0.08);--yellow-border:rgba(255,183,77,0.25);
+    --blue:#4f9fff;--blue-bg:rgba(79,159,255,0.08);--blue-border:rgba(79,159,255,0.25);
+    --purple:#b47aff;--purple-bg:rgba(180,122,255,0.08);--purple-border:rgba(180,122,255,0.25);
+    --radius:10px;--radius-lg:16px;
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  body{font-family:'Inter',sans-serif;background:var(--bg);color:var(--text);line-height:1.6;font-size:14px}
+
+  nav{position:fixed;top:0;left:0;right:0;z-index:100;background:rgba(13,15,18,0.92);backdrop-filter:blur(16px);border-bottom:1px solid var(--border);padding:0 32px;display:flex;align-items:center;justify-content:space-between;height:56px}
+  .nav-logo{font-weight:700;font-size:15px;color:var(--text);display:flex;align-items:center;gap:10px}
+  .nav-logo span{color:var(--accent)}
+  .nav-pill{font-size:10px;background:var(--green-bg);color:var(--green);border:1px solid var(--green-border);padding:2px 8px;border-radius:20px;font-weight:600;letter-spacing:0.04em}
+  .nav-date{font-size:12px;color:var(--text3);font-family:'JetBrains Mono',monospace}
+  .nav-links{display:flex;gap:4px}
+  .nav-links a{padding:6px 12px;font-size:12px;color:var(--text2);text-decoration:none;border-radius:6px;transition:all 0.15s}
+  .nav-links a:hover{color:var(--text);background:var(--bg3)}
+  .nav-links a.active{color:var(--accent);background:var(--blue-bg)}
+
+  .container{max-width:1100px;margin:0 auto;padding:88px 32px 80px}
+
+  .phase-bar{display:flex;gap:8px;margin-bottom:48px}
+  .phase-item{flex:1;padding:12px 16px;border-radius:var(--radius);border:1px solid var(--border);background:var(--bg2);cursor:pointer;transition:all 0.15s;text-decoration:none}
+  .phase-item:hover{border-color:var(--border2);background:var(--bg3)}
+  .phase-item.active{border-color:var(--blue-border);background:var(--blue-bg)}
+  .phase-num{font-family:'JetBrains Mono',monospace;font-size:10px;color:var(--text3);margin-bottom:4px}
+  .phase-label{font-size:12px;font-weight:600;color:var(--text2)}
+  .phase-item.active .phase-label{color:var(--blue)}
+
+  .hero{background:var(--bg2);border:1px solid var(--border);border-radius:var(--radius-lg);padding:32px;margin-bottom:48px}
+  .hero-top{display:flex;align-items:flex-start;justify-content:space-between;margin-bottom:28px}
+  .hero-badge{display:inline-block;font-size:10px;font-weight:600;text-transform:uppercase;letter-spacing:0.06em;padding:3px 10px;border-radius:4px;background:var(--blue-bg);color:var(--blue);border:1px solid var(--blue-border);margin-bottom:10px}
+  .hero-title{font-size:28px;font-weight:700;line-height:1.2}
+  .hero-title span{color:var(--accent)}
+  .hero-desc{font-size:13px;color:var(--text2);margin-top:6px}
+  .hero-right{text-align:right}
+  .hero-invest{font-size:11px;color:var(--text3);margin-bottom:2px}
+  .hero-invest-value{font-size:36px;font-weight:700;color:var(--text);line-height:1}
+  .hero-invest-sub{font-size:11px;color:var(--text3);margin-top:2px}
+
+  .metrics-grid{display:grid;grid-template-columns:repeat(6,1fr);gap:12px}
+  .metric{background:var(--bg3);border:1px solid var(--border);border-radius:var(--radius);padding:16px}
+  .metric-label{font-size:11px;color:var(--text3);text-transform:uppercase;letter-spacing:0.05em;margin-bottom:6px}
+  .metric-value{font-size:22px;font-weight:600;line-height:1}
+  .metric-sub{font-size:11px;color:var(--text3);margin-top:4px}
+  .metric.red .metric-value{color:var(--red)}
+  .metric.yellow .metric-value{color:var(--yellow)}
+  .metric.green .metric-value{color:var(--green)}
+  .metric.blue .metric-value{color:var(--blue)}
+
+  .section{margin-bottom:56px;scroll-margin-top:72px}
+  .section-header{display:flex;align-items:baseline;gap:12px;margin-bottom:20px}
+  .section-num{font-family:'JetBrains Mono',monospace;font-size:11px;color:var(--accent);background:var(--blue-bg);border:1px solid var(--blue-border);padding:2px 8px;border-radius:4px}
+  .section-title{font-size:20px;font-weight:600;color:var(--text)}
+  .section-sub{font-size:13px;color:var(--text2);margin-top:2px}
+
+  .phase-divider{display:flex;align-items:center;gap:16px;margin:56px 0 40px}
+  .phase-divider-line{flex:1;height:1px;background:var(--border)}
+  .phase-divider-label{font-size:11px;font-weight:600;text-transform:uppercase;letter-spacing:0.08em;padding:4px 14px;border-radius:20px;border:1px solid;white-space:nowrap}
+
+  .card{background:var(--bg2);border:1px solid var(--border);border-radius:var(--radius-lg);padding:24px;margin-bottom:16px}
+  .card-title{font-size:14px;font-weight:600;margin-bottom:10px}
+  .card-body{font-size:13px;color:var(--text2);line-height:1.8}
+
+  .alert{display:flex;align-items:flex-start;gap:12px;padding:12px 16px;border-radius:var(--radius);margin-bottom:8px;font-size:13px;border:1px solid}
+  .alert .icon{font-size:16px;flex-shrink:0;margin-top:1px}
+  .alert-content strong{display:block;font-weight:600;color:var(--text);margin-bottom:2px}
+  .alert-content span{color:var(--text2);font-size:12px}
+  .alert.red{border-color:var(--red-border);background:var(--red-bg)}
+  .alert.yellow{border-color:var(--yellow-border);background:var(--yellow-bg)}
+  .alert.green{border-color:var(--green-border);background:var(--green-bg)}
+  .alert.blue{border-color:var(--blue-border);background:var(--blue-bg)}
+
+  .table-wrap{overflow-x:auto;border-radius:var(--radius);border:1px solid var(--border);margin-bottom:16px}
+  table{width:100%;border-collapse:collapse;font-size:12px}
+  thead th{background:var(--bg3);padding:10px 14px;text-align:left;font-weight:600;color:var(--text3);font-size:11px;text-transform:uppercase;letter-spacing:0.04em;border-bottom:1px solid var(--border);white-space:nowrap}
+  tbody td{padding:10px 14px;border-bottom:1px solid var(--border);color:var(--text2);vertical-align:middle}
+  tbody tr:last-child td{border-bottom:none}
+  tbody tr:hover td{background:var(--bg3);color:var(--text)}
+  td.mono{font-family:'JetBrains Mono',monospace;font-size:11px}
+  td.highlight{color:var(--text);font-weight:500}
+
+  .badge{display:inline-block;padding:2px 8px;border-radius:4px;font-size:10px;font-weight:600;text-transform:uppercase;letter-spacing:0.04em;white-space:nowrap}
+  .badge-red{background:var(--red-bg);color:var(--red);border:1px solid var(--red-border)}
+  .badge-yellow{background:var(--yellow-bg);color:var(--yellow);border:1px solid var(--yellow-border)}
+  .badge-green{background:var(--green-bg);color:var(--green);border:1px solid var(--green-border)}
+  .badge-blue{background:var(--blue-bg);color:var(--blue);border:1px solid var(--blue-border)}
+  .badge-gray{background:var(--bg3);color:var(--text3);border:1px solid var(--border)}
+
+  .two-col{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+  .three-col{display:grid;grid-template-columns:1fr 1fr 1fr;gap:16px}
+
+  .priority-item{display:flex;gap:16px;padding:20px;background:var(--bg2);border:1px solid var(--border);border-radius:var(--radius-lg);margin-bottom:12px}
+  .priority-num{width:32px;height:32px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:13px;font-weight:700;flex-shrink:0}
+  .priority-num.high{background:var(--red-bg);color:var(--red);border:1px solid var(--red-border)}
+  .priority-num.med{background:var(--yellow-bg);color:var(--yellow);border:1px solid var(--yellow-border)}
+  .priority-num.low{background:var(--blue-bg);color:var(--blue);border:1px solid var(--blue-border)}
+  .priority-content{flex:1}
+  .priority-title{font-size:14px;font-weight:600;margin-bottom:6px}
+  .priority-desc{font-size:13px;color:var(--text2);line-height:1.7}
+  .priority-meta{display:flex;gap:8px;margin-top:10px;flex-wrap:wrap}
+
+  .funnel-step{display:flex;align-items:center;gap:12px;padding:14px 18px;background:var(--bg3);border:1px solid var(--border);border-radius:var(--radius);margin-bottom:4px}
+  .funnel-icon{font-size:18px;flex-shrink:0}
+  .funnel-label{flex:1;font-size:13px;font-weight:500}
+  .funnel-val{font-size:20px;font-weight:700}
+  .funnel-rate{font-size:11px;color:var(--text3)}
+  .funnel-arrow{text-align:center;color:var(--text3);font-size:18px;margin-bottom:4px}
+
+  .neg-list{display:flex;flex-wrap:wrap;gap:6px;margin-top:10px}
+  .neg-tag{display:inline-flex;align-items:center;gap:6px;padding:5px 10px;border-radius:6px;font-size:12px;font-family:'JetBrains Mono',monospace;border:1px solid}
+  .neg-tag.rival{color:var(--red);background:var(--red-bg);border-color:var(--red-border)}
+  .neg-tag .neg-type{font-size:9px;opacity:0.7;background:rgba(255,255,255,0.1);padding:1px 4px;border-radius:3px}
+
+  .crm-tag{font-size:10px;font-style:italic;color:var(--blue);font-family:'JetBrains Mono',monospace}
+  .divider{height:1px;background:var(--border);margin:32px 0}
+
+  @media(max-width:900px){
+    .metrics-grid{grid-template-columns:repeat(3,1fr)}
+    .two-col,.three-col{grid-template-columns:1fr}
+    nav .nav-links{display:none}
+    .phase-bar{flex-direction:column}
+  }
+</style>
+</head>
+<body>
+
+<nav>
+  <div class="nav-logo">Flow<span>Up</span> <div class="nav-pill">Fechamento Março</div></div>
+  <div class="nav-links">
+    <a href="#fase1">O Mês</a>
+    <a href="#fase2">A Virada</a>
+    <a href="#fase3">Meta</a>
+    <a href="#fase4">Google</a>
+    <a href="#fase5">CRM</a>
+    <a href="#fase6">Próximos Passos</a>
+  </div>
+  <div class="nav-date">01–31 mar 2026</div>
+</nav>
+
+<div class="container">
+
+  <!-- HERO -->
+  <div class="hero">
+    <div class="hero-top">
+      <div>
+        <div class="hero-badge">Relatório Estratégico · Março 2026</div>
+        <div class="hero-title">Fechamento Mensal<br><span>Orvalho Digital × FlowUp</span></div>
+        <div class="hero-desc">Meta Ads + Google Ads · CRM · Comparativo fevereiro–março</div>
+      </div>
+      <div class="hero-right">
+        <div class="hero-invest">Investimento total</div>
+        <div class="hero-invest-value">R$13.425</div>
+        <div class="hero-invest-sub">Meta R$10.238 · Google R$3.187</div>
+      </div>
+    </div>
+    <div class="metrics-grid">
+      <div class="metric green"><div class="metric-label">SQLs gerados</div><div class="metric-value">20</div><div class="metric-sub">+82% vs fevereiro</div></div>
+      <div class="metric green"><div class="metric-label">ICP rate</div><div class="metric-value">~72%</div><div class="metric-sub">leads dentro do perfil</div></div>
+      <div class="metric green"><div class="metric-label">Leads CRM</div><div class="metric-value">84</div><div class="metric-sub">70 MQL qualificados</div></div>
+      <div class="metric yellow"><div class="metric-label">Custo por SQL</div><div class="metric-value">R$671</div><div class="metric-sub">vs ~R$970 em fev</div></div>
+      <div class="metric yellow"><div class="metric-label">CPL total</div><div class="metric-value">R$141</div><div class="metric-sub">invest. / leads CRM</div></div>
+      <div class="metric blue"><div class="metric-label">Taxa form Meta</div><div class="metric-value">2,4%</div><div class="metric-sub">conclusão formulário</div></div>
+    </div>
+  </div>
+
+  <!-- PHASE NAV -->
+  <div class="phase-bar">
+    <a href="#fase1" class="phase-item active"><div class="phase-num">FASE 01</div><div class="phase-label">O Mês de Março</div></a>
+    <a href="#fase2" class="phase-item"><div class="phase-num">FASE 02</div><div class="phase-label">A Virada de Fevereiro</div></a>
+    <a href="#fase3" class="phase-item"><div class="phase-num">FASE 03</div><div class="phase-label">Meta Ads</div></a>
+    <a href="#fase4" class="phase-item"><div class="phase-num">FASE 04</div><div class="phase-label">Google Ads</div></a>
+    <a href="#fase5" class="phase-item"><div class="phase-num">FASE 05</div><div class="phase-label">CRM & Cruzamento</div></a>
+    <a href="#fase6" class="phase-item"><div class="phase-num">FASE 06</div><div class="phase-label">Próximos Passos</div></a>
+  </div>
+
+  <!-- ═══════════════════════════ FASE 1 ═══════════════════════════ -->
+  <div class="phase-divider" id="fase1">
+    <div class="phase-divider-line"></div>
+    <div class="phase-divider-label" style="border-color:var(--blue-border);color:var(--blue);background:var(--blue-bg)">Fase 01 · O Mês de Março</div>
+    <div class="phase-divider-line"></div>
+  </div>
+
+  <div class="section">
+    <div class="section-header">
+      <span class="section-num">01</span>
+      <div>
+        <div class="section-title">O que março entregou</div>
+        <div class="section-sub">Março foi o primeiro mês com a nova estratégia de qualificação rodando em tempo integral</div>
+      </div>
+    </div>
+
+    <div class="alert green">
+      <div class="icon">🟢</div>
+      <div class="alert-content">
+        <strong>20 SQLs — 82% a mais que fevereiro</strong>
+        <span>Março entregou o melhor resultado em oportunidades comerciais abertas desde o início das campanhas. O crescimento aconteceu com investimento total 26% maior, mas o custo por SQL caiu de ~R$970 para R$671 — sinalizando que a qualificação está funcionando.</span>
+      </div>
+    </div>
+    <div class="alert green">
+      <div class="icon">🟢</div>
+      <div class="alert-content">
+        <strong>ICP rate de 72% — o perfil certo chegando ao CRM</strong>
+        <span>Em fevereiro (01–14), apenas 26% dos leads Meta eram do perfil ideal. Em março, esse número chegou a 82% no Meta e 78% no Google. O formulário inteligente consolidou seu efeito: menos leads, mas com muito mais aderência ao ICP.</span>
+      </div>
+    </div>
+    <div class="alert yellow">
+      <div class="icon">🟡</div>
+      <div class="alert-content">
+        <strong>CPL subiu para R$141 — esperado, mas com espaço para redução</strong>
+        <span>O aumento é estrutural: o formulário filtra mais e entrega menos volume. O indicador que importa é o custo por SQL, que caiu. Ainda assim, há criativos com CPL acima de R$300 rodando ao lado de criativos que entregam a R$90 — concentrar budget nos que convertem vai reduzir esse número.</span>
+      </div>
+    </div>
+
+    <div style="margin-top:24px;">
+      <div class="two-col">
+        <div class="card">
+          <div class="card-title">Meta Ads — março</div>
+          <div style="display:flex;flex-direction:column;gap:10px;margin-top:4px">
+            <div style="display:flex;justify-content:space-between;align-items:center;padding:10px 0;border-bottom:1px solid var(--border)"><span style="font-size:13px;color:var(--text2)">Investimento</span><span style="font-size:16px;font-weight:600;color:var(--text)">R$10.238</span></div>
+            <div style="display:flex;justify-content:space-between;align-items:center;padding:10px 0;border-bottom:1px solid var(--border)"><span style="font-size:13px;color:var(--text2)">Impressões</span><span style="font-size:16px;font-weight:600;color:var(--text)">362.077</span></div>
+            <div style="display:flex;justify-content:space-between;align-items:center;padding:10px 0;border-bottom:1px solid var(--border)"><span style="font-size:13px;color:var(--text2)">Cliques no link</span><span style="font-size:16px;font-weight:600;color:var(--text)">2.371</span></div>
+            <div style="display:flex;justify-content:space-between;align-items:center;padding:10px 0;border-bottom:1px solid var(--border)"><span style="font-size:13px;color:var(--text2)">Leads gerados (pixel)</span><span style="font-size:16px;font-weight:600;color:var(--text)">56</span></div>
+            <div style="display:flex;justify-content:space-between;align-items:center;padding:10px 0"><span style="font-size:13px;color:var(--text2)">CPL médio (pixel)</span><span style="font-size:16px;font-weight:600;color:var(--yellow)">R$183</span></div>
+          </div>
+        </div>
+        <div class="card">
+          <div class="card-title">Google Ads — março</div>
+          <div style="display:flex;flex-direction:column;gap:10px;margin-top:4px">
+            <div style="display:flex;justify-content:space-between;align-items:center;padding:10px 0;border-bottom:1px solid var(--border)"><span style="font-size:13px;color:var(--text2)">Investimento</span><span style="font-size:16px;font-weight:600;color:var(--text)">R$3.187</span></div>
+            <div style="display:flex;justify-content:space-between;align-items:center;padding:10px 0;border-bottom:1px solid var(--border)"><span style="font-size:13px;color:var(--text2)">Impressões</span><span style="font-size:16px;font-weight:600;color:var(--text)">5.372</span></div>
+            <div style="display:flex;justify-content:space-between;align-items:center;padding:10px 0;border-bottom:1px solid var(--border)"><span style="font-size:13px;color:var(--text2)">Cliques</span><span style="font-size:16px;font-weight:600;color:var(--text)">806</span></div>
+            <div style="display:flex;justify-content:space-between;align-items:center;padding:10px 0;border-bottom:1px solid var(--border)"><span style="font-size:13px;color:var(--text2)">Conversões (pixel)</span><span style="font-size:16px;font-weight:600;color:var(--red)">6</span></div>
+            <div style="display:flex;justify-content:space-between;align-items:center;padding:10px 0"><span style="font-size:13px;color:var(--text2)">CPL (pixel)</span><span style="font-size:16px;font-weight:600;color:var(--red)">R$531</span></div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="card" style="margin-top:8px">
+      <div class="card-title">Meta Ads — resultado por campanha</div>
+      <div class="table-wrap" style="margin-top:8px;margin-bottom:0">
+        <table>
+          <thead>
+            <tr><th>Campanha</th><th>Investimento</th><th>Impressões</th><th>Cliques</th><th>CTR</th><th>Leads pixel</th><th>CPL pixel</th><th>MQL <span class="crm-tag">*CRM</span></th><th>CPL MQL <span class="crm-tag">*CRM</span></th><th>SQLs <span class="crm-tag">*CRM</span></th><th>CPL SQL <span class="crm-tag">*CRM</span></th></tr>
+          </thead>
+          <tbody>
+            <tr><td class="highlight">Arquitetos</td><td>R$6.895</td><td>257.486</td><td>1.684</td><td>0,65%</td><td>35</td><td style="color:var(--yellow)">R$197</td><td>32</td><td style="color:var(--yellow)">R$216</td><td>13</td><td style="color:var(--yellow)">R$530</td></tr>
+            <tr><td class="highlight">Engenheiros</td><td>R$2.281</td><td>71.690</td><td>512</td><td>0,71%</td><td>13</td><td style="color:var(--yellow)">R$175</td><td>—</td><td>—</td><td>—</td><td>—</td></tr>
+            <tr><td class="highlight">Remarketing</td><td>R$1.018</td><td>27.714</td><td>175</td><td>0,63%</td><td>8</td><td style="color:var(--green)">R$127</td><td>8</td><td style="color:var(--green)">R$127</td><td>—</td><td>—</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <div style="margin-top:12px;font-size:12px;color:var(--text3)">MQL e SQL por campanha referentes ao cruzamento com o CRM. <span class="crm-tag">*CRM</span> = dado de CRM, não de pixel.</div>
+    </div>
+
+    <div class="card">
+      <div class="card-title">Google Ads — resultado por campanha</div>
+      <div class="table-wrap" style="margin-top:8px;margin-bottom:0">
+        <table>
+          <thead>
+            <tr><th>Campanha</th><th>Investimento</th><th>Cliques</th><th>CTR</th><th>Conv. pixel</th><th>CPL pixel</th><th>MQL <span class="crm-tag">*CRM</span></th><th>CPL MQL <span class="crm-tag">*CRM</span></th><th>SQLs <span class="crm-tag">*CRM</span></th><th>CPL SQL <span class="crm-tag">*CRM</span></th><th>Status</th></tr>
+          </thead>
+          <tbody>
+            <tr><td class="highlight">institucional</td><td>R$747</td><td>532</td><td style="color:var(--green)">42,2%</td><td>4</td><td style="color:var(--green)">R$187</td><td>4</td><td style="color:var(--green)">R$187</td><td>3</td><td style="color:var(--green)">R$249</td><td><span class="badge badge-green">Escalar</span></td></tr>
+            <tr><td class="highlight">área (arq. + eng.)</td><td>R$2.441</td><td>274</td><td style="color:var(--yellow)">6,7%</td><td>2</td><td style="color:var(--red)">R$1.220</td><td>5</td><td style="color:var(--yellow)">R$488</td><td>0</td><td style="color:var(--red)">—</td><td><span class="badge badge-yellow">Revisar</span></td></tr>
+          </tbody>
+        </table>
+      </div>
+      <div style="margin-top:12px;font-size:12px;color:var(--text3)">CPL SQL é o indicador mais relevante para avaliar retorno real. Conv. pixel e <span class="crm-tag">*CRM</span> divergem por atribuição e latência — ambos são registrados para transparência.</div>
+    </div>
+  </div>
+
+  <!-- ═══════════════════════════ FASE 2 ═══════════════════════════ -->
+  <div class="phase-divider" id="fase2">
+    <div class="phase-divider-line"></div>
+    <div class="phase-divider-label" style="border-color:var(--purple-border);color:var(--purple);background:var(--purple-bg)">Fase 02 · A Virada de Fevereiro para Março</div>
+    <div class="phase-divider-line"></div>
+  </div>
+
+  <div class="section">
+    <div class="section-header">
+      <span class="section-num">02</span>
+      <div>
+        <div class="section-title">O que mudou — e por quê importa</div>
+        <div class="section-sub">Fevereiro foi o mês da transição. Março foi o primeiro mês da nova estratégia rodando completa</div>
+      </div>
+    </div>
+
+    <div class="alert blue">
+      <div class="icon">ℹ️</div>
+      <div class="alert-content">
+        <strong>Como ler o comparativo de fevereiro</strong>
+        <span>Fevereiro teve duas fases: 01–14/02 com formulário padrão (alto volume, baixa qualidade) e 19–24/02 com formulário inteligente (volume reduzido, qualidade superior). O mês ficou sem mídia entre 15–18/02 pelo Carnaval. Dados de CRM disponíveis apenas até 24/02 — o fechamento real pode apresentar variação nos SQLs.</span>
+      </div>
+    </div>
+
+    <div class="table-wrap" style="margin-top:20px">
+      <table>
+        <thead>
+          <tr>
+            <th style="min-width:200px">Métrica</th>
+            <th>Fev 01–14<br><span style="font-weight:400;font-size:10px;color:var(--text3)">form padrão · 14 dias</span></th>
+            <th>Fev 19–24<br><span style="font-weight:400;font-size:10px;color:var(--text3)">form novo · 6 dias</span></th>
+            <th>Fev total<br><span style="font-weight:400;font-size:10px;color:var(--text3)">20 dias úteis</span></th>
+            <th>Março<br><span style="font-weight:400;font-size:10px;color:var(--text3)">mês completo</span></th>
+            <th>Variação</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr><td class="highlight" colspan="6" style="background:var(--bg3);font-size:11px;text-transform:uppercase;letter-spacing:0.04em;color:var(--text3);padding:8px 14px">Investimento</td></tr>
+          <tr><td>Meta Ads</td><td>R$4.227</td><td>R$2.196</td><td class="highlight">R$6.423</td><td class="highlight">R$10.238</td><td style="color:var(--yellow)">+59%</td></tr>
+          <tr><td>Google Ads</td><td colspan="2" style="text-align:center;color:var(--text3)">R$4.266 (período total)</td><td class="highlight">R$4.266</td><td class="highlight">R$3.187</td><td style="color:var(--green)">−25%</td></tr>
+          <tr><td class="highlight">Total</td><td>—</td><td>—</td><td class="highlight">R$10.689</td><td class="highlight">R$13.425</td><td style="color:var(--yellow)">+26%</td></tr>
+          <tr><td class="highlight" colspan="6" style="background:var(--bg3);font-size:11px;text-transform:uppercase;letter-spacing:0.04em;color:var(--text3);padding:8px 14px">Qualidade dos Leads (CRM) — a principal mudança</td></tr>
+          <tr><td>ICP rate Meta</td><td style="color:var(--red)">26%</td><td style="color:var(--yellow)">68%</td><td>—</td><td style="color:var(--green)">82%</td><td style="color:var(--green)">+44 p.p.</td></tr>
+          <tr><td>ICP rate Google</td><td colspan="2" style="text-align:center;color:var(--red)">25%</td><td>—</td><td style="color:var(--green)">78%</td><td style="color:var(--green)">+53 p.p.</td></tr>
+          <tr><td>SQLs totais</td><td colspan="2" style="text-align:center;color:var(--text2)">~11 (até 24/02)</td><td class="highlight">~11</td><td class="highlight" style="color:var(--green)">20</td><td style="color:var(--green)">+82%</td></tr>
+          <tr><td class="highlight" colspan="6" style="background:var(--bg3);font-size:11px;text-transform:uppercase;letter-spacing:0.04em;color:var(--text3);padding:8px 14px">Custo por Lead</td></tr>
+          <tr><td>CPL Meta</td><td style="color:var(--green)">R$34</td><td style="color:var(--red)">R$200</td><td style="color:var(--yellow)">R$48</td><td style="color:var(--red)">R$115</td><td style="color:var(--red)">+140%</td></tr>
+          <tr><td>CPL Google</td><td colspan="2" style="text-align:center;color:var(--yellow)">R$237</td><td style="color:var(--yellow)">R$237</td><td style="color:var(--red)">R$531</td><td style="color:var(--red)">+124%</td></tr>
+          <tr><td>Custo/SQL Meta <span class="crm-tag">*CRM</span></td><td colspan="2" style="text-align:center">~R$583</td><td>—</td><td style="color:var(--yellow)">R$787</td><td style="color:var(--yellow)">+35%</td></tr>
+          <tr><td>Custo/SQL Google <span class="crm-tag">*CRM</span></td><td colspan="2" style="text-align:center">~R$426</td><td>—</td><td style="color:var(--red)">R$1.063</td><td style="color:var(--red)">+150%</td></tr>
+          <tr><td class="highlight" colspan="6" style="background:var(--bg3);font-size:11px;text-transform:uppercase;letter-spacing:0.04em;color:var(--text3);padding:8px 14px">Formulário Meta — taxa de conclusão</td></tr>
+          <tr><td>Cliques no link (form aberto)</td><td>~900</td><td>~170</td><td class="highlight">~1.070</td><td class="highlight">2.371</td><td style="color:var(--yellow)">+122%</td></tr>
+          <tr><td>Leads enviados (concluíram)</td><td>124</td><td>11</td><td class="highlight">135</td><td class="highlight">56</td><td>—</td></tr>
+          <tr><td>Taxa de conclusão</td><td style="color:var(--green)">~14%</td><td style="color:var(--yellow)">~6%</td><td style="color:var(--yellow)">~13%</td><td style="color:var(--red)">2,4%</td><td style="color:var(--red)">−10,6 p.p.</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <div class="card" style="border-color:var(--border2)">
+      <div class="card-title">📖 A leitura certa desses números</div>
+      <div class="card-body">
+        O CPL subiu — e era esperado. Quando o formulário filtra mais, o volume cai e o custo por lead sobe. O que importa é que o custo por SQL caiu: de ~R$970 para R$671. Cada oportunidade aberta no CRM está custando menos para ser gerada.<br><br>
+        O espaço de melhoria está em dois pontos precisos: criativos Meta com CPL acima de R$300 rodando em paralelo com os que entregam a R$90, e a campanha área no Google consumindo R$2.441 sem retorno em SQL. Resolver esses dois pontos reduz o custo por SQL sem precisar aumentar orçamento.
+      </div>
+    </div>
+  </div>
+
+  <!-- ═══════════════════════════ FASE 3 ═══════════════════════════ -->
+  <div class="phase-divider" id="fase3">
+    <div class="phase-divider-line"></div>
+    <div class="phase-divider-label" style="border-color:var(--yellow-border);color:var(--yellow);background:var(--yellow-bg)">Fase 03 · Meta Ads</div>
+    <div class="phase-divider-line"></div>
+  </div>
+
+  <div class="section">
+    <div class="section-header">
+      <span class="section-num">03</span>
+      <div>
+        <div class="section-title">O formulário qualificou — o remarketing provou</div>
+        <div class="section-sub">Meta entregou 13 dos 20 SQLs do mês. O caminho para reduzir CPL está claro: pausar o que não converte e escalar o que funciona</div>
+      </div>
+    </div>
+
+    <div class="two-col" style="margin-bottom:20px">
+      <div>
+        <div style="font-size:13px;font-weight:600;color:var(--text2);margin-bottom:12px">Funil do formulário Meta — março</div>
+        <div class="funnel-step">
+          <div class="funnel-icon">👁</div><div class="funnel-label">Impressões</div>
+          <div><div class="funnel-val" style="color:var(--text)">362.077</div></div>
+        </div>
+        <div class="funnel-arrow">↓</div>
+        <div class="funnel-step">
+          <div class="funnel-icon">🔗</div><div class="funnel-label">Cliques (abriram o form)</div>
+          <div><div class="funnel-val" style="color:var(--text)">2.371</div><div class="funnel-rate">CTR 0,65%</div></div>
+        </div>
+        <div class="funnel-arrow">↓</div>
+        <div class="funnel-step" style="border-color:var(--red-border);background:var(--red-bg)">
+          <div class="funnel-icon">📋</div><div class="funnel-label">Leads enviados (concluíram)</div>
+          <div><div class="funnel-val" style="color:var(--red)">56</div><div class="funnel-rate" style="color:var(--red)">2,4% de conclusão</div></div>
+        </div>
+      </div>
+      <div>
+        <div style="font-size:13px;font-weight:600;color:var(--text2);margin-bottom:12px">Leitura do abandono</div>
+        <div class="alert red" style="margin-bottom:8px">
+          <div class="icon">🔴</div>
+          <div class="alert-content">
+            <strong>97,6% de abandono — referência de mercado é 70–85%</strong>
+            <span>A diferença representa ~300 leads que poderiam ter entrado no funil com o mesmo investimento.</span>
+          </div>
+        </div>
+        <div class="alert blue">
+          <div class="icon">ℹ️</div>
+          <div class="alert-content">
+            <strong>O formulário cumpre o objetivo estratégico</strong>
+            <span>ICP rate passou de 26% para 82% após a implementação. O abandono elevado é o preço do filtro — esperado e aceito dentro da estratégia de priorizar qualidade sobre volume. A alavanca para reduzir CPL agora está nos criativos, não no formulário.</span>
+          </div>
+        </div>
+        <div class="card" style="margin-top:8px;padding:16px">
+          <div style="font-size:12px;color:var(--text2)">Cada clique custa em média <strong style="color:var(--yellow)">R$4,31</strong>. Com 2,4% de conclusão, o custo real por lead qualificado no CRM é de <strong style="color:var(--yellow)">R$178</strong>.</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="card-title">Performance por criativo — Meta março</div>
+      <div style="font-size:12px;color:var(--text2);margin-bottom:10px">O budget é distribuído automaticamente dentro da campanha. Pausar os criativos sem retorno é a única forma de concentrar verba nos que estão convertendo — sem precisar aumentar investimento.</div>
+      <div class="table-wrap" style="margin-bottom:0">
+        <table>
+          <thead>
+            <tr><th>Criativo</th><th>Campanha</th><th>Investimento</th><th>Cliques</th><th>Leads</th><th>CPL</th><th>Decisão</th></tr>
+          </thead>
+          <tbody>
+            <tr><td class="mono">AD61 - Engenheiros-novo</td><td>Engenheiros</td><td>R$77</td><td>10</td><td>1</td><td style="color:var(--green)">R$77</td><td><span class="badge badge-green">Escalar</span></td></tr>
+            <tr><td class="mono">AD19 - Engenheiros vídeo</td><td>Remarketing</td><td>R$89</td><td>10</td><td>1</td><td style="color:var(--green)">R$89</td><td><span class="badge badge-green">Escalar</span></td></tr>
+            <tr><td class="mono">AD41 - Arquitetos (rmkt)</td><td>Remarketing</td><td>R$627</td><td>127</td><td>7</td><td style="color:var(--green)">R$90</td><td><span class="badge badge-green">Escalar</span></td></tr>
+            <tr><td class="mono">AD60 - Arquitetos_novo</td><td>Arquitetos</td><td>R$1.087</td><td>315</td><td>8</td><td style="color:var(--yellow)">R$136</td><td><span class="badge badge-yellow">Monitorar</span></td></tr>
+            <tr><td class="mono">AD61 - Arquitetos_novo</td><td>Arquitetos</td><td>R$1.523</td><td>351</td><td>11</td><td style="color:var(--yellow)">R$138</td><td><span class="badge badge-yellow">Monitorar</span></td></tr>
+            <tr><td class="mono">AD41 - Engenheiros-novo</td><td>Engenheiros</td><td>R$1.490</td><td>384</td><td>10</td><td style="color:var(--yellow)">R$149</td><td><span class="badge badge-yellow">Monitorar</span></td></tr>
+            <tr><td class="mono">AD10 - Arquitetos_novo</td><td>Arquitetos</td><td>R$2.751</td><td>708</td><td>12</td><td style="color:var(--yellow)">R$229</td><td><span class="badge badge-yellow">Monitorar · CPL alto</span></td></tr>
+            <tr><td class="mono">AD58 - Engenheiros-novo</td><td>Engenheiros</td><td>R$679</td><td>110</td><td>2</td><td style="color:var(--red)">R$340</td><td><span class="badge badge-red">Pausar</span></td></tr>
+            <tr><td class="mono">AD63 - Arquitetos_novo</td><td>Arquitetos</td><td>R$202</td><td>76</td><td>0</td><td style="color:var(--red)">—</td><td><span class="badge badge-red">Pausar · sem conversão</span></td></tr>
+            <tr><td class="mono">AD64 - Arquitetos_novo</td><td>Arquitetos</td><td>R$557</td><td>76</td><td>1</td><td style="color:var(--red)">R$557</td><td><span class="badge badge-red">Pausar</span></td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+
+    <div class="alert green">
+      <div class="icon">🟢</div>
+      <div class="alert-content">
+        <strong>Remarketing: melhor CPL da conta — e subinvestido</strong>
+        <span>Com R$1.018 (10% do budget Meta), o Remarketing entregou CPL de R$90 no AD41 — mais de 2x mais eficiente que a campanha de Arquitetos. Leads de remarketing já conhecem o FlowUp e avançam mais rápido no funil. Aumentar a fatia do remarketing para 20–25% do budget Meta é a alavanca de ROI mais imediata disponível.</span>
+      </div>
+    </div>
+  </div>
+
+  <!-- ═══════════════════════════ FASE 4 ═══════════════════════════ -->
+  <div class="phase-divider" id="fase4">
+    <div class="phase-divider-line"></div>
+    <div class="phase-divider-label" style="border-color:var(--blue-border);color:var(--blue);background:var(--blue-bg)">Fase 04 · Google Ads</div>
+    <div class="phase-divider-line"></div>
+  </div>
+
+  <div class="section">
+    <div class="section-header">
+      <span class="section-num">04</span>
+      <div>
+        <div class="section-title">Dois papéis distintos — institucional fecha o funil que área abre</div>
+        <div class="section-sub">A campanha institucional converteu com R$249/SQL. A campanha área consumiu 76% do budget com zero SQLs identificados no CRM</div>
+      </div>
+    </div>
+
+    <div class="alert green">
+      <div class="icon">🟢</div>
+      <div class="alert-content">
+        <strong>Campanha institucional: CTR de 42,2% e R$249 por SQL — campanha limitada por orçamento</strong>
+        <span>Benchmark Search B2B é 5–10%. O CTR alto confirma que quem busca pela marca já tem intenção clara e converte bem. Termos de concorrentes (vobi, system vobi) aparecendo na campanha área são sinal de que usuários estão comparando após serem impactados — e a campanha institucional é quem fecha esse funil. Com orçamento de apenas R$10/dia marcado como "qualificada limitada", está perdendo leilões que converteria.</span>
+      </div>
+    </div>
+    <div class="alert yellow">
+      <div class="icon">🟡</div>
+      <div class="alert-content">
+        <strong>Campanha área: termos qualificados captados, mas zero SQLs registrados no CRM</strong>
+        <span>Os termos de busca do grupo Arquitetura mostram intenção qualificada — 8 dos 14 termos com clique são dentro do ICP. O problema não está nos termos, está na distribuição de budget entre grupos e na ausência de dados dos demais grupos. Exportar os termos por grupo é o próximo passo antes de qualquer decisão.</span>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="card-title">Keywords ativas — qualidade e eficiência · março</div>
+      <div class="table-wrap" style="margin-top:8px;margin-bottom:0">
+        <table>
+          <thead>
+            <tr><th>Palavra-chave</th><th>Grupo</th><th>Cliques</th><th>Custo</th><th>Conv.</th><th>IQ</th><th>Anúncio</th><th>Pág. destino</th><th>Ação</th></tr>
+          </thead>
+          <tbody>
+            <tr><td class="mono">"gestão escritório de arquitetura"</td><td>Arq.</td><td>23</td><td>R$301</td><td>0</td><td>5</td><td><span class="badge badge-green">Acima</span></td><td><span class="badge badge-red">Abaixo</span></td><td><span class="badge badge-yellow">Melhorar LP</span></td></tr>
+            <tr><td class="mono">"gerenciamento de projetos de arq."</td><td>Arq.</td><td>17</td><td>R$214</td><td>1</td><td>3</td><td><span class="badge badge-red">Abaixo</span></td><td><span class="badge badge-red">Abaixo</span></td><td><span class="badge badge-red">Reescrever anúncio + LP</span></td></tr>
+            <tr><td class="mono">"gestão de projetos arquitetura"</td><td>Arq.</td><td>11</td><td>R$237</td><td>0</td><td>5</td><td><span class="badge badge-green">Acima</span></td><td><span class="badge badge-red">Abaixo</span></td><td><span class="badge badge-yellow">Melhorar LP</span></td></tr>
+            <tr><td class="mono">"controle de projetos arquitetura"</td><td>Arq.</td><td>16</td><td>R$205</td><td>0</td><td>—</td><td>—</td><td>—</td><td><span class="badge badge-gray">Aguardar dados</span></td></tr>
+            <tr><td class="mono">"software gestão projetos arq."</td><td>Arq.</td><td>11</td><td>R$164</td><td>1</td><td>3</td><td><span class="badge badge-red">Abaixo</span></td><td><span class="badge badge-red">Abaixo</span></td><td><span class="badge badge-red">Reescrever anúncio + LP</span></td></tr>
+            <tr><td class="mono">"plataforma para arquitetos"</td><td>Arq.</td><td>11</td><td>R$98</td><td>0</td><td>7</td><td><span class="badge badge-green">Acima</span></td><td><span class="badge badge-red">Abaixo</span></td><td><span class="badge badge-yellow">Melhorar LP</span></td></tr>
+            <tr><td class="mono">"gestão de projetos engenharia"</td><td>Eng.</td><td>4</td><td>R$29</td><td>0</td><td>5</td><td><span class="badge badge-green">Acima</span></td><td><span class="badge badge-red">Abaixo</span></td><td><span class="badge badge-blue">Expandir budget</span></td></tr>
+            <tr><td class="mono">[sistema p/ escritório de arq.]</td><td>Arq.</td><td>0</td><td>R$0</td><td>0</td><td>1</td><td><span class="badge badge-red">Abaixo</span></td><td><span class="badge badge-red">Abaixo</span></td><td><span class="badge badge-red">Pausar</span></td></tr>
+          </tbody>
+        </table>
+      </div>
+      <div style="margin-top:10px;font-size:12px;color:var(--text3)">Todas as keywords têm experiência de página de destino "abaixo da média". O anúncio está alinhado à busca, mas a LP não entrega o que a busca promete — isso eleva o CPC e reduz o QS.</div>
+    </div>
+
+    <div class="card">
+      <div class="card-title">Análise dos termos de busca ativados · março · grupo Arquitetura</div>
+      <div style="font-size:12px;color:var(--text2);margin-bottom:14px">63 termos registrados, 14 com clique. Dados referentes ao grupo Arquitetura da campanha área — grupos de Engenharia requerem exportação separada para análise completa.</div>
+
+      <div style="font-size:11px;font-weight:600;color:var(--text2);text-transform:uppercase;letter-spacing:0.04em;margin-bottom:10px">14 termos com clique — classificação por intenção</div>
+      <div class="table-wrap" style="margin-bottom:16px">
+        <table>
+          <thead>
+            <tr><th style="min-width:250px">Termo</th><th>Corresp.</th><th>Status</th><th>CPC</th><th>Custo</th><th>Intenção</th><th>Ação</th></tr>
+          </thead>
+          <tbody>
+            <tr><td class="mono">gestão escritório de arquitetura</td><td>Exata</td><td><span class="badge badge-green">adicionado</span></td><td>R$22,18</td><td>R$22,18</td><td><span class="badge badge-green">ICP direto</span></td><td><span class="badge badge-blue">Manter</span></td></tr>
+            <tr><td class="mono">gestão de projetos arquitetura</td><td>Exata</td><td><span class="badge badge-green">adicionado</span></td><td>R$16,88</td><td>R$16,88</td><td><span class="badge badge-green">ICP direto</span></td><td><span class="badge badge-blue">Manter</span></td></tr>
+            <tr><td class="mono">gerenciamento de projetos arquitetura</td><td>Exata aprox.</td><td><span class="badge badge-gray">nenhum</span></td><td>R$13,39</td><td>R$13,39</td><td><span class="badge badge-green">ICP direto</span></td><td><span class="badge badge-blue">Adicionar como exata</span></td></tr>
+            <tr><td class="mono">sistema de gestão para arquitetos</td><td>Exata aprox.</td><td><span class="badge badge-gray">nenhum</span></td><td>R$9,50</td><td>R$9,50</td><td><span class="badge badge-green">ICP direto</span></td><td><span class="badge badge-blue">Adicionar como exata</span></td></tr>
+            <tr><td class="mono">software de gestão de projetos de arq.</td><td>Exata</td><td><span class="badge badge-green">adicionado</span></td><td>R$8,61</td><td>R$8,61</td><td><span class="badge badge-green">ICP direto</span></td><td><span class="badge badge-blue">Manter</span></td></tr>
+            <tr><td class="mono">gerenciamento de escritório de arq.</td><td>Frase aprox.</td><td><span class="badge badge-green">adicionado</span></td><td>R$6,73</td><td>R$6,73</td><td><span class="badge badge-green">ICP direto</span></td><td><span class="badge badge-blue">Manter</span></td></tr>
+            <tr><td class="mono">gestão para arquitetos</td><td>Exata aprox.</td><td><span class="badge badge-gray">nenhum</span></td><td>R$2,06</td><td>R$2,06</td><td><span class="badge badge-green">ICP direto</span></td><td><span class="badge badge-blue">Adicionar como frase</span></td></tr>
+            <tr><td class="mono">vobi arquitetura</td><td>Frase aprox.</td><td><span class="badge badge-gray">nenhum</span></td><td>R$9,23</td><td>R$9,23</td><td><span class="badge" style="background:var(--green-bg);color:var(--green);border:1px solid var(--green-border)">Funil institucional</span></td><td><span class="badge badge-yellow">Negativar aqui</span></td></tr>
+            <tr><td class="mono">sistema vobi</td><td>Frase aprox.</td><td><span class="badge badge-gray">nenhum</span></td><td>R$6,37</td><td>R$6,37</td><td><span class="badge" style="background:var(--green-bg);color:var(--green);border:1px solid var(--green-border)">Funil institucional</span></td><td><span class="badge badge-yellow">Negativar aqui</span></td></tr>
+            <tr><td class="mono">vobi é bom</td><td>Frase aprox.</td><td><span class="badge badge-gray">nenhum</span></td><td>R$2,05</td><td>R$2,05</td><td><span class="badge" style="background:var(--green-bg);color:var(--green);border:1px solid var(--green-border)">Funil institucional</span></td><td><span class="badge badge-yellow">Negativar aqui</span></td></tr>
+            <tr><td class="mono">gestão arquitetura</td><td>Frase aprox.</td><td><span class="badge badge-gray">nenhum</span></td><td>R$26,49</td><td>R$26,49</td><td><span class="badge badge-yellow">Genérico</span></td><td><span class="badge badge-red">Negativar ampla</span></td></tr>
+            <tr><td class="mono">archline xp preço</td><td>Frase aprox.</td><td><span class="badge badge-gray">nenhum</span></td><td>R$16,70</td><td>R$16,70</td><td><span class="badge badge-red">Concorrente CAD</span></td><td><span class="badge badge-red">Negativar ampla</span></td></tr>
+            <tr><td class="mono">planilha de controle de projetos de arq.</td><td>Frase</td><td><span class="badge badge-gray">nenhum</span></td><td>R$4,91</td><td>R$4,91</td><td><span class="badge badge-red">Fora do ICP</span></td><td><span class="badge badge-red">Negativar "planilha"</span></td></tr>
+            <tr><td class="mono">como organizar um escritório de arq.</td><td>Frase aprox.</td><td><span class="badge badge-red">excluído</span></td><td>R$2,22</td><td>R$2,22</td><td><span class="badge badge-red">Informacional</span></td><td><span class="badge badge-gray">Já excluído · confirmar ampla</span></td></tr>
+          </tbody>
+        </table>
+      </div>
+
+      <div class="alert green" style="margin-bottom:12px">
+        <div class="icon">🟢</div>
+        <div class="alert-content">
+          <strong>Termos de concorrente na campanha área confirmam que o funil está funcionando</strong>
+          <span>"Vobi arquitetura", "sistema vobi" e "vobi é bom" aparecem porque usuários estão comparando o FlowUp ao concorrente após serem impactados. Esses cliques pertencem ao funil institucional — a campanha área deve negativá-los para não misturar intenções e elevar o CPC das keywords qualificadas.</span>
+        </div>
+      </div>
+
+      <div style="font-size:11px;font-weight:600;color:var(--text2);text-transform:uppercase;letter-spacing:0.04em;margin-bottom:10px">Termos com impressão sem clique — oportunidades de captura</div>
+      <div class="two-col">
+        <div style="background:var(--bg3);border-radius:var(--radius);padding:14px;border-top:2px solid var(--green)">
+          <div style="font-size:11px;color:var(--green);font-weight:600;margin-bottom:8px">Adicionar como keyword exata · ICP confirmado</div>
+          <div style="font-size:12px;color:var(--text2);margin-bottom:10px">A conta aparece nesses leilões mas não ganha o clique — provavelmente por lance ou QS insuficiente. São os termos mais estratégicos para capturar.</div>
+          <div class="neg-list">
+            <span class="neg-tag" style="color:var(--green);background:var(--green-bg);border-color:var(--green-border)">gestão de escritório de arquitetura <span class="neg-type">7 impr.</span></span>
+            <span class="neg-tag" style="color:var(--green);background:var(--green-bg);border-color:var(--green-border)">sistema para escritório de arquitetura <span class="neg-type">7 impr.</span></span>
+            <span class="neg-tag" style="color:var(--green);background:var(--green-bg);border-color:var(--green-border)">gestao de escritorio de arquitetura <span class="neg-type">6 impr.</span></span>
+            <span class="neg-tag" style="color:var(--green);background:var(--green-bg);border-color:var(--green-border)">gerenciamento de projetos de arq. <span class="neg-type">5 impr.</span></span>
+            <span class="neg-tag" style="color:var(--green);background:var(--green-bg);border-color:var(--green-border)">gestão de escritórios de arquitetura <span class="neg-type">5 impr.</span></span>
+            <span class="neg-tag" style="color:var(--green);background:var(--green-bg);border-color:var(--green-border)">gestão de projetos de arquitetura <span class="neg-type">3 impr.</span></span>
+            <span class="neg-tag" style="color:var(--green);background:var(--green-bg);border-color:var(--green-border)">gerenciamento de escritório de arq. <span class="neg-type">3 impr.</span></span>
+            <span class="neg-tag" style="color:var(--green);background:var(--green-bg);border-color:var(--green-border)">sistema para arquitetos <span class="neg-type">2 impr.</span></span>
+          </div>
+        </div>
+        <div style="background:var(--bg3);border-radius:var(--radius);padding:14px;border-top:2px solid var(--red)">
+          <div style="font-size:11px;color:var(--red);font-weight:600;margin-bottom:8px">Negativar em campanha · concorrentes e ferramentas</div>
+          <div style="font-size:12px;color:var(--text2);margin-bottom:10px">Sem clique, mas disputam espaço no leilão e podem ativar variações. Negativar para reduzir o CPC das keywords qualificadas.</div>
+          <div class="neg-list">
+            <span class="neg-tag rival">plataforma vobi <span class="neg-type">7 impr.</span></span>
+            <span class="neg-tag rival">sistema doit <span class="neg-type">5 impr.</span></span>
+            <span class="neg-tag rival">archline preço <span class="neg-type">5 impr.</span></span>
+            <span class="neg-tag rival">vobi preço <span class="neg-type">4 impr.</span></span>
+            <span class="neg-tag rival">acca edificius <span class="neg-type">4 impr.</span></span>
+            <span class="neg-tag rival">doit sistemas <span class="neg-type">2 impr.</span></span>
+            <span class="neg-tag rival">quanto custa vobi <span class="neg-type">2 impr.</span></span>
+            <span class="neg-tag rival">edificius acca <span class="neg-type">2 impr.</span></span>
+            <span class="neg-tag rival">archline xp pro <span class="neg-type">2 impr.</span></span>
+            <span class="neg-tag rival">vobi vale a pena <span class="neg-type">2 impr.</span></span>
+            <span class="neg-tag rival">acca software edificius <span class="neg-type">2 impr.</span></span>
+            <span class="neg-tag rival">archisnapper <span class="neg-type">1 impr.</span></span>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="card" style="border-color:var(--blue-border)">
+      <div class="card-title">🏗 Estrutura de campanhas Google — como cada uma age no funil</div>
+      <div style="display:grid;grid-template-columns:repeat(3,1fr);gap:1px;background:var(--border);border-radius:var(--radius);overflow:hidden;margin-top:12px">
+        <div style="background:var(--bg3);padding:18px;border-top:2px solid var(--blue)">
+          <div style="font-size:10px;color:var(--blue);text-transform:uppercase;letter-spacing:0.06em;margin-bottom:8px">Campanha 1 · Escalar agora</div>
+          <div style="font-size:14px;font-weight:600;margin-bottom:4px">institucional</div>
+          <div style="font-size:12px;color:var(--text2);margin-bottom:10px">Fecha o funil de quem já conhece o FlowUp. CTR de 42,2% com R$10/dia — marcada como "qualificada limitada". Perdendo leilões que converteria. Prioridade máxima para escalar.</div>
+          <span class="badge badge-green">R$25–30/dia</span>
+        </div>
+        <div style="background:var(--bg3);padding:18px;border-top:2px solid var(--green);border-left:1px solid var(--border)">
+          <div style="font-size:10px;color:var(--green);text-transform:uppercase;letter-spacing:0.06em;margin-bottom:8px">Campanha 2 · Otimizar</div>
+          <div style="font-size:14px;font-weight:600;margin-bottom:4px">área · grupo Arquitetura</div>
+          <div style="font-size:12px;color:var(--text2);margin-bottom:10px">Captura quem busca solução sem conhecer a marca. Keywords exatas e de frase — sem amplos. Negativações aplicadas. Adicionar termos qualificados com impressão sem clique como exatas.</div>
+          <span class="badge badge-green">Manter e otimizar</span>
+        </div>
+        <div style="background:var(--bg3);padding:18px;border-top:2px solid var(--yellow);border-left:1px solid var(--border)">
+          <div style="font-size:10px;color:var(--yellow);text-transform:uppercase;letter-spacing:0.06em;margin-bottom:8px">Campanha 2 · Expandir</div>
+          <div style="font-size:14px;font-weight:600;margin-bottom:4px">área · grupo Engenharia</div>
+          <div style="font-size:12px;color:var(--text2);margin-bottom:10px">Mesma lógica do grupo arquitetura. ICP rate de 78% no CRM confirma qualidade. Volume pequeno — iniciar com frase controlada, sem amplos, e monitorar QS.</div>
+          <span class="badge badge-yellow">R$15–20/dia</span>
+        </div>
+      </div>
+
+      <div style="margin-top:16px">
+        <div style="font-size:11px;font-weight:600;color:var(--text3);text-transform:uppercase;letter-spacing:0.04em;margin-bottom:10px">Lista de negativações · aplicar na campanha área</div>
+        <div class="two-col">
+          <div style="background:var(--bg3);border-radius:var(--radius);padding:14px">
+            <div style="font-size:11px;font-weight:600;color:var(--red);margin-bottom:8px">Fora do ICP · planilha, informacional, genérico</div>
+            <div class="neg-list">
+              <span class="neg-tag rival">planilha <span class="neg-type">ampla</span></span>
+              <span class="neg-tag rival">como organizar <span class="neg-type">ampla</span></span>
+              <span class="neg-tag rival">como administrar <span class="neg-type">ampla</span></span>
+              <span class="neg-tag rival">organização de projetos <span class="neg-type">ampla</span></span>
+              <span class="neg-tag rival">gerenciamento bim <span class="neg-type">ampla</span></span>
+              <span class="neg-tag rival">eap projeto <span class="neg-type">ampla</span></span>
+              <span class="neg-tag rival">crackeado <span class="neg-type">ampla</span></span>
+              <span class="neg-tag rival">gestão arquitetura <span class="neg-type">exata</span></span>
+            </div>
+          </div>
+          <div style="background:var(--bg3);border-radius:var(--radius);padding:14px">
+            <div style="font-size:11px;font-weight:600;color:var(--red);margin-bottom:8px">Ferramentas CAD e concorrentes</div>
+            <div class="neg-list">
+              <span class="neg-tag rival">archline <span class="neg-type">ampla</span></span>
+              <span class="neg-tag rival">archline xp <span class="neg-type">ampla</span></span>
+              <span class="neg-tag rival">archisnapper <span class="neg-type">ampla</span></span>
+              <span class="neg-tag rival">archistation <span class="neg-type">ampla</span></span>
+              <span class="neg-tag rival">vobi <span class="neg-type">ampla</span></span>
+              <span class="neg-tag rival">vobibr <span class="neg-type">ampla</span></span>
+              <span class="neg-tag rival">plataforma vobi <span class="neg-type">ampla</span></span>
+              <span class="neg-tag rival">doit <span class="neg-type">ampla</span></span>
+              <span class="neg-tag rival">sistema doit <span class="neg-type">ampla</span></span>
+              <span class="neg-tag rival">acca <span class="neg-type">ampla</span></span>
+              <span class="neg-tag rival">edificius <span class="neg-type">ampla</span></span>
+              <span class="neg-tag rival">solare software <span class="neg-type">ampla</span></span>
+              <span class="neg-tag rival">spacio ai <span class="neg-type">ampla</span></span>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="alert yellow" style="margin-top:16px;margin-bottom:0">
+        <div class="icon">⚠️</div>
+        <div class="alert-content">
+          <strong>Exportar termos de busca por grupo para diagnóstico completo</strong>
+          <span>O relatório de março contém apenas os termos do grupo Arquitetura. Para entender o que os demais grupos estão ativando, é necessário exportar os termos filtrados por grupo. Essa exportação define se a campanha área precisa de ajuste estrutural ou se as negativações já resolvem.</span>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ═══════════════════════════ FASE 5 ═══════════════════════════ -->
+  <div class="phase-divider" id="fase5">
+    <div class="phase-divider-line"></div>
+    <div class="phase-divider-label" style="border-color:var(--green-border);color:var(--green);background:var(--green-bg)">Fase 05 · CRM & Cruzamento com Mídia</div>
+    <div class="phase-divider-line"></div>
+  </div>
+
+  <div class="section">
+    <div class="section-header">
+      <span class="section-num">05</span>
+      <div>
+        <div class="section-title">O que chegou ao CRM — e de onde</div>
+        <div class="section-sub">84 leads processados, 20 SQLs gerados, 18 leads sem origem identificada</div>
+      </div>
+    </div>
+
+    <div class="two-col">
+      <div>
+        <div style="font-size:13px;font-weight:600;color:var(--text2);margin-bottom:12px">Funil CRM — março completo</div>
+        <div class="funnel-step">
+          <div class="funnel-icon">📥</div><div class="funnel-label">Leads recebidos</div>
+          <div><div class="funnel-val" style="color:var(--text)">84</div></div>
+        </div>
+        <div class="funnel-arrow">↓</div>
+        <div class="funnel-step" style="border-color:var(--red-border)">
+          <div class="funnel-icon">🗑</div><div class="funnel-label">Descartados (junk + inválidos)</div>
+          <div><div class="funnel-val" style="color:var(--red)">14</div><div class="funnel-rate">16,7% do total</div></div>
+        </div>
+        <div class="funnel-arrow">↓</div>
+        <div class="funnel-step">
+          <div class="funnel-icon">✅</div><div class="funnel-label">MQL qualificados</div>
+          <div><div class="funnel-val" style="color:var(--blue)">70</div><div class="funnel-rate">83,3% dos recebidos</div></div>
+        </div>
+        <div class="funnel-arrow">↓</div>
+        <div class="funnel-step" style="border-color:var(--green-border);background:var(--green-bg)">
+          <div class="funnel-icon">🏆</div><div class="funnel-label">SQLs — oportunidades abertas</div>
+          <div><div class="funnel-val" style="color:var(--green)">20</div><div class="funnel-rate">28,6% dos MQL</div></div>
+        </div>
+      </div>
+
+      <div>
+        <div style="font-size:13px;font-weight:600;color:var(--text2);margin-bottom:12px">Resultado por canal</div>
+        <div class="table-wrap" style="margin-bottom:0">
+          <table>
+            <thead>
+              <tr><th>Canal</th><th>MQL</th><th>ICP</th><th>ICP %</th><th>SQL</th><th>SQL %</th></tr>
+            </thead>
+            <tbody>
+              <tr><td class="highlight">Meta</td><td>39</td><td>32</td><td style="color:var(--green)">82%</td><td style="color:var(--green);font-weight:600">13</td><td style="color:var(--green)">33%</td></tr>
+              <tr><td class="highlight">Google</td><td>9</td><td>7</td><td style="color:var(--green)">78%</td><td style="color:var(--green);font-weight:600">3</td><td style="color:var(--green)">33%</td></tr>
+              <tr><td class="highlight">Blog</td><td>2</td><td>1</td><td>50%</td><td>1</td><td>50%</td></tr>
+              <tr><td class="highlight">Website</td><td>2</td><td>1</td><td>50%</td><td>1</td><td>50%</td></tr>
+              <tr><td class="highlight" style="color:var(--yellow)">Sem origem ⚠</td><td style="color:var(--yellow)">18</td><td>11</td><td>61%</td><td style="color:var(--yellow)">3</td><td>17%</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <div class="alert yellow" style="margin-top:10px">
+          <div class="icon">⚠️</div>
+          <div class="alert-content">
+            <strong>18 leads sem origem — 3 SQLs não atribuídos</strong>
+            <span>Erro de rastreamento: leads chegaram por caminho sem UTM configurado. Enquanto isso não for corrigido, qualquer análise de ROI por canal carrega margem de erro de 21%.</span>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="divider"></div>
+
+    <div class="section-header">
+      <span class="section-num">06</span>
+      <div>
+        <div class="section-title">Cruzamento mídia × CRM — onde o investimento gera resultado</div>
+        <div class="section-sub">O mesmo SQL rate (33%) em canais com custos muito diferentes revela onde redistribuir o budget</div>
+      </div>
+    </div>
+
+    <div class="table-wrap">
+      <table>
+        <thead>
+          <tr><th>Canal</th><th>Investimento</th><th>Leads CRM</th><th>CPL <span class="crm-tag">*CRM</span></th><th>ICP</th><th>SQLs</th><th>Custo/SQL <span class="crm-tag">*CRM</span></th><th>Leitura</th></tr>
+        </thead>
+        <tbody>
+          <tr><td class="highlight">Meta total</td><td>R$10.238</td><td>39 MQL</td><td style="color:var(--yellow)">R$262</td><td style="color:var(--green)">82%</td><td style="color:var(--green);font-weight:600">13</td><td style="color:var(--yellow)">R$787</td><td><span class="badge badge-yellow">Otimizável com criativos</span></td></tr>
+          <tr><td class="highlight">Meta · Remarketing</td><td>R$1.018</td><td>8 MQL</td><td style="color:var(--green)">R$127</td><td>Alta</td><td>—</td><td style="color:var(--green)">~R$340*</td><td><span class="badge badge-green">Melhor ROI · escalar</span></td></tr>
+          <tr><td class="highlight">Google · institucional</td><td>R$747</td><td>4 MQL</td><td style="color:var(--green)">R$187</td><td style="color:var(--green)">78%</td><td style="color:var(--green);font-weight:600">3</td><td style="color:var(--green)">R$249</td><td><span class="badge badge-green">Escalar urgente</span></td></tr>
+          <tr><td class="highlight">Google · área</td><td>R$2.441</td><td>5 MQL</td><td style="color:var(--yellow)">R$488</td><td style="color:var(--green)">78%</td><td style="color:var(--red)">0</td><td style="color:var(--red)">—</td><td><span class="badge badge-yellow">Revisar estrutura</span></td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <div style="margin-top:16px">
+      <div class="priority-item">
+        <div class="priority-num med">!</div>
+        <div class="priority-content">
+          <div class="priority-title">Google trouxe leads de qualidade — mas o budget foi para a campanha com menor retorno</div>
+          <div class="priority-desc">78% de ICP rate e 33% de SQL rate confirmam que o Google está atraindo o perfil certo. A campanha institucional com R$747 gerou 3 SQLs a R$249 cada. A campanha área com R$2.441 — mais de 3x o valor — não registrou nenhum SQL no CRM. Reequilibrar essa distribuição é o ajuste de maior impacto no Google em abril.</div>
+          <div class="priority-meta">
+            <span class="badge badge-green">institucional: R$249/SQL</span>
+            <span class="badge badge-yellow">área: sem SQL identificado no CRM</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="priority-item">
+        <div class="priority-num low">!</div>
+        <div class="priority-content">
+          <div class="priority-title">Erro de rastreamento: 21% dos leads chegaram sem origem identificada</div>
+          <div class="priority-desc">18 leads no CRM — incluindo 3 SQLs — chegaram sem canal de origem registrado. Isso acontece quando o lead entra por um caminho sem parâmetro UTM: link direto, compartilhamento orgânico, ou sessão sem cookie. A correção passa por padronizar os UTMs em todos os pontos de entrada e validar a integração entre as plataformas e o CRM.</div>
+          <div class="priority-meta">
+            <span class="badge badge-yellow">18 leads · 3 SQLs não atribuídos</span>
+            <span class="badge badge-blue">Ação: UTM padronizado + auditoria de integração</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ═══════════════════════════ FASE 6 ═══════════════════════════ -->
+  <div class="phase-divider" id="fase6">
+    <div class="phase-divider-line"></div>
+    <div class="phase-divider-label" style="border-color:var(--red-border);color:var(--red);background:var(--red-bg)">Fase 06 · Próximos Passos — Abril</div>
+    <div class="phase-divider-line"></div>
+  </div>
+
+  <div class="section">
+    <div class="section-header">
+      <span class="section-num">07</span>
+      <div>
+        <div class="section-title">O que fazer agora</div>
+        <div class="section-sub">Ações ordenadas por impacto. Itens de alta prioridade não dependem de budget adicional</div>
+      </div>
+    </div>
+
+    <div class="three-col">
+      <div style="background:var(--bg2);border:1px solid var(--red-border);border-radius:var(--radius-lg);padding:20px">
+        <div style="font-size:10px;font-weight:700;text-transform:uppercase;letter-spacing:0.07em;color:var(--red);margin-bottom:12px">Alta prioridade · sem custo adicional</div>
+        <div style="display:flex;flex-direction:column;gap:10px">
+          <div style="font-size:13px;color:var(--text2);padding:10px;background:var(--bg3);border-radius:var(--radius)">⛔ Pausar AD58, AD63 e AD64 — concentrar budget nos criativos que convertem</div>
+          <div style="font-size:13px;color:var(--text2);padding:10px;background:var(--bg3);border-radius:var(--radius)">⛔ Aplicar negativações na campanha área (planilhas, genéricos, ferramentas CAD, concorrentes)</div>
+          <div style="font-size:13px;color:var(--text2);padding:10px;background:var(--bg3);border-radius:var(--radius)">⛔ Exportar termos por grupo da campanha área e avaliar ajuste estrutural</div>
+          <div style="font-size:13px;color:var(--text2);padding:10px;background:var(--bg3);border-radius:var(--radius)">⛔ Adicionar keywords exatas: "gestão de escritório de arquitetura", "sistema para escritório de arquitetura" e demais termos com impressão sem clique</div>
+        </div>
+      </div>
+      <div style="background:var(--bg2);border:1px solid var(--yellow-border);border-radius:var(--radius-lg);padding:20px">
+        <div style="font-size:10px;font-weight:700;text-transform:uppercase;letter-spacing:0.07em;color:var(--yellow);margin-bottom:12px">Média prioridade · redistribuição de budget</div>
+        <div style="display:flex;flex-direction:column;gap:10px">
+          <div style="font-size:13px;color:var(--text2);padding:10px;background:var(--bg3);border-radius:var(--radius)">🔼 Aumentar orçamento de institucional de R$10 para R$25/dia — melhor CPL SQL do Google</div>
+          <div style="font-size:13px;color:var(--text2);padding:10px;background:var(--bg3);border-radius:var(--radius)">🔼 Aumentar Remarketing Meta de ~10% para ~20% do budget — melhor CPL da conta</div>
+          <div style="font-size:13px;color:var(--text2);padding:10px;background:var(--bg3);border-radius:var(--radius)">🔼 Escalar AD41 Arquitetos (rmkt), AD61 e AD19 Engenheiros com o budget liberado das pausas</div>
+        </div>
+      </div>
+      <div style="background:var(--bg2);border:1px solid var(--blue-border);border-radius:var(--radius-lg);padding:20px">
+        <div style="font-size:10px;font-weight:700;text-transform:uppercase;letter-spacing:0.07em;color:var(--blue);margin-bottom:12px">Estrutural · base para escalar em maio</div>
+        <div style="display:flex;flex-direction:column;gap:10px">
+          <div style="font-size:13px;color:var(--text2);padding:10px;background:var(--bg3);border-radius:var(--radius)">🏗 Criar landing page específica por segmento — arquitetura e engenharia separadas para melhorar QS e reduzir CPC</div>
+          <div style="font-size:13px;color:var(--text2);padding:10px;background:var(--bg3);border-radius:var(--radius)">🏗 Corrigir rastreamento: UTMs padronizados em todos os pontos de entrada e auditoria da integração com CRM</div>
+          <div style="font-size:13px;color:var(--text2);padding:10px;background:var(--bg3);border-radius:var(--radius)">🏗 Testar termos de meio de funil no Google com correspondência de frase controlada — sem termos amplos</div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="divider"></div>
+  <div style="text-align:center;color:var(--text3);font-size:12px;padding-bottom:20px;font-family:'JetBrains Mono',monospace">
+    Orvalho Digital × FlowUp · Fechamento março 2026 · Meta Ads, Google Ads e CRM · 01–31/03/2026
+  </div>
+
+</div>
+
+<script>
+document.querySelectorAll('a[href^="#"]').forEach(a => {
+  a.addEventListener('click', e => {
+    e.preventDefault();
+    document.querySelector(a.getAttribute('href'))?.scrollIntoView({ behavior:'smooth' });
+  });
+});
+const phases = ['fase1','fase2','fase3','fase4','fase5','fase6'];
+const navLinks = document.querySelectorAll('.nav-links a');
+const observer = new IntersectionObserver(entries => {
+  entries.forEach(entry => {
+    if (entry.isIntersecting) {
+      navLinks.forEach(l => l.classList.remove('active'));
+      const t = document.querySelector(`.nav-links a[href="#${entry.target.id}"]`);
+      if (t) t.classList.add('active');
+    }
+  });
+}, { rootMargin:'-30% 0px -60% 0px' });
+phases.forEach(id => { const el = document.getElementById(id); if (el) observer.observe(el); });
+</script>
+</body>
+</html>
